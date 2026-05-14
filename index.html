@@ -1,3 +1,4 @@
+      
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -27,6 +28,7 @@ html{
     --card:#f7f9fc;
     --main:#2563eb;
     --shadow:rgba(0,0,0,0.12);
+    --bk:#0f172a;
 }
 
 .dark-theme{
@@ -35,6 +37,7 @@ html{
     --card:#1e293b;
     --main:#38bdf8;
     --shadow:rgba(255,255,255,0.08);
+    --bk:#ffffff;
 }
 
 body{
@@ -56,6 +59,12 @@ body{
     backdrop-filter:blur(15px);
     box-shadow:0 5px 20px var(--shadow);
     z-index:1000;
+}
+.page {
+  display: none;
+}
+.active {
+  display: block;
 }
 
 .logo{
@@ -205,7 +214,19 @@ section{
     grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
     gap:25px;
 }
-
+.bt {
+  background:var(--bg);
+  backdrop-filter: blur(10px);
+  padding: 20px;
+  width: 100%;
+  box-shadow:0 5px 20px var(--shadow);
+  margin-bottom: 10px;
+  position: fixed;
+  z-index:9999;
+}
+.produc .card {
+  margin-top:70px;
+}
 .service-card,
 .card{
     background:var(--card);
@@ -241,7 +262,21 @@ footer{
     text-align:center;
     line-height:2;
 }
-
+.hide-navbar{
+    transform: translateY(-100%);
+    transition: 0.4s ease;
+}
+#phones {
+  animation: yy 1s ease;
+}
+@keyframes yy {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
 footer i{
     margin-right:8px;
 }
@@ -253,6 +288,14 @@ footer i{
   margin: 10px auto 0px auto;
   display: block;
   animation: hh 1s ease forwards;
+}
+.produc {
+  display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:25px;
+}
+.produc .card {
+  margin-inline:30px;
 }
 @keyframes hh {
   from {
@@ -305,7 +348,8 @@ footer i{
 <body>
 
 <!-- NAVBAR -->
-<nav class="navbar">
+<div id="homepage" class="page active">
+<nav class="navbar" id="navbar">
 
 <div class="logo">
 <i class="fas fa-mobile-screen"></i> Carasco
@@ -322,6 +366,7 @@ footer i{
 <a class="nav-link" onclick="goToSection('services')">Services</a>
 <a class="nav-link" onclick="goToSection('products')">Products</a>
 <a class="nav-link" onclick="goToSection('footer')">Contact</a>
+<a class="nav-link" onclick="showPage('phones')">View more</a>
 
 </div>
 
@@ -405,31 +450,30 @@ chargers, earbuds, phone accessories, and gadgets at affordable prices.
 <div class="products">
 
 <div class="card">
-<img src="https://i.postimg.cc/FKnG9Q1x/IMG-20260509-WA0075.jpg">
-<h3>iPhone</h3>
+<img src="https://i.postimg.cc/8c6MFymF/IMG-20260509-WA0071.jpg">
+<h3>At affordable price</h3>
 </div>
 
 <div class="card">
-<img src="https://i.postimg.cc/pd1k2tyJ/IMG-20260509-WA0076.jpg">
-<h3>Samsung</h3>
+<img src="https://i.postimg.cc/1zZttVhs/IMG-20260509-WA0070.jpg">
+<h3>At affordable prices</h3>
 </div>
 
 <div class="card">
-<img src="https://i.postimg.cc/KYYJSYcQ/IMG-20260509-WA0077.jpg">
-<h3>Accessories</h3>
+<img src="https://i.postimg.cc/1zczNRsq/IMG-20260509-WA0079.jpg">
+<h3>At affordable prices</h3>
 </div>
 
 </div>
 
 </section>
 
-
 <!-- FOOTER -->
 <footer id="footer">
 
 <p><i class="fas fa-user"></i> CEO: Adamu Musa Isa</p>
 
-<p><i class="fas fa-phone"></i> 07040554010</p>
+<p><i class="fas fa-phone"></i> +234 7040554010</p>
 
 <p><i class="fas fa-envelope"></i> adamumusaisa2854@gmail.com</p>
 
@@ -438,7 +482,90 @@ chargers, earbuds, phone accessories, and gadgets at affordable prices.
 <p>© 2026 Carasco Mobile</p>
 
 </footer>
+</div>
+<div id="phones" class="page">
+  <div class="bt">
+  <button style="background:none; border:none" onclick="showPage('homepage')"><i style="background:none; color:var(--bk); font-size:35px; left:10px;" class="fas fa-arrow-left"></i></button>
+  </div>
+  <div class="produc">
 
+<div class="card">
+<img src="https://i.postimg.cc/FKnG9Q1x/IMG-20260509-WA0075.jpg">
+<h3>itel City 200</h3>
+</div>
+
+<div class="card">
+<img src="https://i.postimg.cc/pd1k2tyJ/IMG-20260509-WA0076.jpg">
+<h3>Infinix Smart20</h3>
+</div>
+
+<div class="card">
+<img src="https://i.postimg.cc/KYYJSYcQ/IMG-20260509-WA0077.jpg">
+<h3>Tecno Pop 10</h3>
+</div>
+<div class="card">
+<img src="https://i.postimg.cc/nz5qh870/IMG-20260513-WA0189.jpg">
+<h3>Tecno Pop 20</h3>
+</div>
+
+<div class="card">
+<img src="https://i.postimg.cc/hjwVtFTq/IMG-20260513-WA0188.jpg">
+<h3>Tecno Spark 40C</h3>
+</div>
+
+<div class="card">
+<img src="https://i.postimg.cc/hvdTJCbk/IMG-20260513-WA0187.jpg">
+<h3>Tecno Spark 50</h3>
+</div>
+<div class="card">
+<img src="https://i.postimg.cc/QtPcdL13/IMG-20260513-WA0186.jpg">
+<h3>Tecno Spark 50</h3>
+</div>
+<div class="card">
+<img src="https://i.postimg.cc/NFHmyNkt/IMG-20260509-WA0078.jpg">
+<h3>Infinix Note60 Pro</h3>
+</div>
+
+<div class="card">
+<img src="https://i.postimg.cc/ydMh14CH/Screenshot-20260514-084453-Instagram.jpg">
+<h3>Redmi</h3>
+</div>
+
+<div class="card">
+<img src="https://i.postimg.cc/1zZttVhs/IMG-20260509-WA0070.jpg">
+<h3>Infinix Note Edge</h3>
+</div>
+<div class="card">
+<img src="https://i.postimg.cc/wMmLtWQT/IMG-20260509-WA0074.jpg">
+<h3>Tecno Common 50</h3>
+</div>
+
+<div class="card">
+<img src="https://i.postimg.cc/4y9VK8Qx/IMG-20260509-WA0073.jpg">
+<h3>Common 50</h3>
+</div>
+
+<div class="card">
+<img src="https://i.postimg.cc/kGbKVjv4/IMG-20260509-WA0072.jpg">
+<h3>Infinix Smart 10</h3>
+</div>
+<div class="card">
+<img src="https://i.postimg.cc/8c6MFymF/IMG-20260509-WA0071.jpg">
+<h3>City 200</h3>
+</div>
+
+<div class="card">
+<img src="https://i.postimg.cc/1zczNRsq/IMG-20260509-WA0079.jpg">
+<h3>Infinix hot 60</h3>
+</div>
+
+<div class="card">
+<img src="https://i.postimg.cc/3NvmyLF4/IMG-20260509-WA0069.jpg">
+<h3>Tecno Spark 40</h3>
+</div>
+</div>
+
+</div>
 
 <script>
 
@@ -478,8 +605,14 @@ window.onload = function(){
     window.scrollTo(0,0);
 
 };
+function showPage(pageId) {
+  let pages = document.querySelectorAll(".page");
+  pages.forEach(p=>p.classList.remove("active"))
+  document.getElementById(pageId).classList.add("active");
+};
 
 </script>
 
 </body>
-  </html>
+</html>
+
